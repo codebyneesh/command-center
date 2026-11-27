@@ -7,6 +7,18 @@ import { createClient } from "@/lib/supabase/server";
 import { connection } from "next/server";
 
 
+async function signOut() {
+  "use server";
+
+  const supabase = await createClient();
+  const { error } = await supabase.auth.signOut({ scope: "local" });
+
+  if (error) {
+    throw new Error("Failed to sign out. Please try again.");
+  }
+  redirect("/login");
+}
+
 async function ProtectedDashboard() {
   await connection();
 
@@ -18,18 +30,30 @@ async function ProtectedDashboard() {
 
   }
 
+
   return (
-    <DashboardShell
-      life={<LifeDashboard />}
-      work={<WorkDashboard />}
-    />
+    <>
+      <form action={signOut} className="flex justify-end px-4 pt-4">
+        <button
+          type="submit"
+          className="rounded-lg border border-neutral-300 bg-white px-4 py-2 text-neutral-900 hover:bg-neutral-50"
+        >
+          Sign Out
+        </button>
+      </form>
+
+      <DashboardShell
+        life={<LifeDashboard />}
+        work={<WorkDashboard />}
+      />
+    </>
   );
 }
-
 export default function Home() {
   return (
     <Suspense fallback={null}>
       <ProtectedDashboard />
     </Suspense>
   );
+
 }
