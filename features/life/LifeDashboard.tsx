@@ -5,6 +5,7 @@ import {
   BookOpen,
   Notebook,
   CalendarClock,
+  AudioLines,
 } from "lucide-react";
 
 export function LifeDashboard() {
@@ -47,6 +48,15 @@ export function LifeDashboard() {
         <p className="text-muted">
           Something to look forward to
         </p>
+      </BentoCard>
+
+      <BentoCard
+        title="Favorite Playlists on Spotify"
+        icon={<AudioLines size={20} />}
+      >
+      <p className="text-muted">
+       Some of my current faves
+      </p>
       </BentoCard>
     </div>
   );
