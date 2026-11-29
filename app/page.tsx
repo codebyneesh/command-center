@@ -27,9 +27,13 @@ async function ProtectedDashboard() {
 
   if (error || !data?.claims?.sub) {
     redirect("/login");
-
   }
 
+const { data: tasks, error: tasksError } = await supabase.from("tasks").select("id, title, completed");
+
+if (tasksError) { console.error("Error fetching tasks:", tasksError.code); }
+
+// console.info("Tasks loaded:", tasks?.length?? 0);
 
   return (
     <>
@@ -43,7 +47,7 @@ async function ProtectedDashboard() {
       </form>
 
       <DashboardShell
-        life={<LifeDashboard />}
+        life={<LifeDashboard tasks={tasks ?? []} />}
         work={<WorkDashboard />}
       />
     </>

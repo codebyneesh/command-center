@@ -1,4 +1,5 @@
 import { BentoCard } from "@/components/ui/BentoCard";
+import type {Database } from "@/types/database.types"
 import {
   ListTodo,
   Calendar,
@@ -7,15 +8,32 @@ import {
   CalendarClock,
   AudioLines,
 } from "lucide-react";
+import { AddTaskForm } from "./AddTaskForm";
 
-export function LifeDashboard() {
+type Task = Pick<Database["public"]["Tables"]["tasks"]["Row"], "id" | "title" | "completed">;
+
+
+
+export function LifeDashboard({ tasks }: { tasks: Task[] }) {
   return (
     <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
-      <BentoCard
-        title="Today's Tasks"
-        icon={<ListTodo size={20} />}
-      >
+
+      <BentoCard title="Tasks" icon={<ListTodo size={20} />}>
+      {tasks === null ? ( <p className="text-muted"> Couldn't load tasks. Try refreshing.</p>
+      ) : tasks.length === 0 ? (
         <p className="text-muted">No tasks yet.</p>
+      ) : ( 
+        <ul className="space-y-2">
+          {tasks.map((task) => (
+            <li key={task.id} className="flex items-center gap-3">
+              <span className={task.completed ? "text-muted line-through" : undefined}>
+                {task.title} </span> 
+                {task.completed && <span className="sr-only">Completed</span>}
+                </li>
+          ))}
+        </ul>
+      )}
+      <AddTaskForm ></AddTaskForm>
       </BentoCard>
 
       <BentoCard
