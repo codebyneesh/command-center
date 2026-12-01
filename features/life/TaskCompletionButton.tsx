@@ -20,7 +20,7 @@ const [error, formAction, pending] = useActionState(
 
 );
 
-const label = completed ? "Repeon" : "Complete";
+const label = completed ? "Reopen" : "Complete";
 
 return (
     <form action={formAction} className="shrink=0">
