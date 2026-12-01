@@ -9,7 +9,7 @@ type TaskCompletionButtonProps = {
     completed: boolean; 
 }; 
 
-export function TaskCompletionButtion({
+export function TaskCompletionButton({
     taskId, 
     title, 
     completed, 

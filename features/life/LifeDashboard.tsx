@@ -9,7 +9,7 @@ import {
   AudioLines,
 } from "lucide-react";
 import { AddTaskForm } from "./AddTaskForm";
-import { TaskCompletionButtion } from "./TaskCompletionButton";
+import { TaskCompletionButton } from "./TaskCompletionButton";
 
 type Task = Pick<Database["public"]["Tables"]["tasks"]["Row"], "id" | "title" | "completed">;
 
@@ -30,7 +30,7 @@ export function LifeDashboard({ tasks }: { tasks: Task[] }) {
               <span className={task.completed ? "text-muted line-through" : undefined}>
                 {task.title} </span> 
                 {task.completed && <span className="sr-only">Completed</span>}
-                <TaskCompletionButtion
+                <TaskCompletionButton
                 taskId={task.id}
                 title={task.title}
                 completed={task.completed}
