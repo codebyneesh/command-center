@@ -15,7 +15,7 @@ type Task = Pick<Database["public"]["Tables"]["tasks"]["Row"], "id" | "title" | 
 
 
 
-export function LifeDashboard({ tasks }: { tasks: Task[] }) {
+export function LifeDashboard({ tasks }: { tasks: Task[] | null }) {
   return (
     <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
 

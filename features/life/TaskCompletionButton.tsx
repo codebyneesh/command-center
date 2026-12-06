@@ -23,7 +23,7 @@ const [error, formAction, pending] = useActionState(
 const label = completed ? "Reopen" : "Complete";
 
 return (
-    <form action={formAction} className="shrink=0">
+    <form action={formAction} className="shrink-0">
         <button
             type="submit"
             disabled={pending}
