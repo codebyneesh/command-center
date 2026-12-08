@@ -47,7 +47,7 @@ if (tasksError) { console.error("Error fetching tasks:", tasksError.code); }
       </form>
 
       <DashboardShell
-        life={<LifeDashboard tasks={tasks ?? []} />}
+        life={<LifeDashboard tasks={tasksError ? null : (tasks ?? [])} />}
         work={<WorkDashboard />}
       />
     </>
