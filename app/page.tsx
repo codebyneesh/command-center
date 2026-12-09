@@ -30,10 +30,10 @@ async function ProtectedDashboard() {
   }
 
 const { data: tasks, error: tasksError } = await supabase.from("tasks").select("id, title, completed");
+const { data: notes, error: notesError } = await supabase.from("quick_notes").select("id, note, created_at, updated_at");
 
 if (tasksError) { console.error("Error fetching tasks:", tasksError.code); }
-
-// console.info("Tasks loaded:", tasks?.length?? 0);
+if (notesError) { console.error("Error fetching notes:", notesError.code); }
 
   return (
     <>
@@ -47,7 +47,7 @@ if (tasksError) { console.error("Error fetching tasks:", tasksError.code); }
       </form>
 
       <DashboardShell
-        life={<LifeDashboard tasks={tasksError ? null : (tasks ?? [])} />}
+        life={<LifeDashboard tasks={tasksError ? null : (tasks ?? [])} notes={notesError ? null : (notes ?? [])} />}
         work={<WorkDashboard />}
       />
     </>
