@@ -16,6 +16,8 @@ export function EditQuickNoteButton({ quickNoteId, initialNote }: EditQuickNoteB
     const [pending, startTransition] = useTransition();
 
     function handleEditClick() {
+        setNote(initialNote); // Reset to initial note when starting to edit
+        setError(null); // Clear any previous error when starting to edit
         setIsEditing(true);
     }
 
@@ -56,7 +58,8 @@ export function EditQuickNoteButton({ quickNoteId, initialNote }: EditQuickNoteB
                         </button>
                         <button
                             onClick={handleCancelClick}
-                            className="rounded-lg border border-neutral-300 bg-white px-4 py-2 text-sm text-neutral-900 hover:bg-neutral-50"
+                            disabled={pending}
+                            className="rounded-lg border border-neutral-300 bg-white px-4 py-2 text-sm text-neutral-900 hover:bg-neutral-50 disabled:opacity-60"
                         >
                             Cancel
                         </button>
@@ -66,8 +69,9 @@ export function EditQuickNoteButton({ quickNoteId, initialNote }: EditQuickNoteB
             ) : (
                 <button
                     onClick={handleEditClick}
+                    disabled={pending}
                     aria-label="Edit Quick Note"
-                    className="rounded-lg border border-neutral-300 px-2 py-1 text-sm hover:bg-neutral-50"
+                    className="rounded-lg border border-neutral-300 px-2 py-1 text-sm hover:bg-neutral-50 disabled:opacity-60"
                 >
                     <Edit2 size={16} />
                 </button>
