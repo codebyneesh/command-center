@@ -27,10 +27,9 @@ export function DashboardShell({
         <DashboardSidebar />
 
         <div className="min-w-0 flex-1">
-        <DashboardHeader />
+          <DashboardHeader />
 
-        <main className="py-8">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-8">
+          <main className="py-8">
             <div>
               <h1 className="text-3xl font-semibold tracking-tight">
                 {activeTab === "life"
@@ -44,17 +43,10 @@ export function DashboardShell({
                   : "Focus on what moves you forward."}
               </p>
             </div>
-
-            <DashboardTabs
-              activeTab={activeTab}
-              onTabChange={setActiveTab}
-            />
-          </div>
-
-          {activeTab === "life" ? life : work}
-        </main>
+            {activeTab === "life" ? life : work}
+          </main>
+        </div>
       </div>
-    </div>
     </div>
   );
 }

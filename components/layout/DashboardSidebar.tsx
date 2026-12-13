@@ -24,7 +24,8 @@ export function DashboardSidebar() {
 
         <aside className="hidden lg:flex sticky top-4
         h-[calc(100dvh-2rem)] w-64 shrink-0 flex-col
-        rounded-card border border-border bg-card p-4">
+        rounded-card border border-border bg-card p-4
+        overflow-y-auto">
 
             <div className="flex items-center gap-3 px-2 py-4" >
                 <Layers
