@@ -7,6 +7,8 @@ import {
   type DashboardTab,
 } from "./DashboardTabs";
 
+import { DashboardSidebar } from "./DashboardSidebar";
+
 interface DashboardShellProps {
   life: ReactNode;
   work: ReactNode;
@@ -20,8 +22,11 @@ export function DashboardShell({
     useState<DashboardTab>("life");
 
   return (
-    <div className="min-h-screen bg-background">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-background p-4">
+      <div className="flex min-h-[calc(100vh-2rem)] gap-5">
+        <DashboardSidebar />
+
+        <div className="min-w-0 flex-1">
         <DashboardHeader />
 
         <main className="py-8">
@@ -49,6 +54,7 @@ export function DashboardShell({
           {activeTab === "life" ? life : work}
         </main>
       </div>
+    </div>
     </div>
   );
 }

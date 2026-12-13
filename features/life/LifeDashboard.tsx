@@ -25,7 +25,7 @@ export function LifeDashboard({ tasks, notes }: LifeDashboardProps) {
   return (
     <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
 
-      <BentoCard title="Tasks" icon={<ListTodo size={20} />}>
+      <BentoCard title="Tasks" icon={<ListTodo size={20} />} variant="sage">
         {tasks === null ? (<p className="text-muted"> Couldn't load tasks. Try refreshing.</p>
         ) : tasks.length === 0 ? (
           <p className="text-muted">No tasks yet.</p>
@@ -49,7 +49,7 @@ export function LifeDashboard({ tasks, notes }: LifeDashboardProps) {
         <AddTaskForm ></AddTaskForm>
       </BentoCard>
 
-      <BentoCard title="Quick Notes" icon={<Notebook size={20} />} >
+      <BentoCard title="Quick Notes" icon={<Notebook size={20} />} variant="lavender">
         {notes === null ? (<p className="text-muted"> Couldn't load notes. Try refreshing.</p>
         ) : notes.length === 0 ? (
           <p className="text-muted">No quick notes yet.</p>
@@ -72,6 +72,7 @@ export function LifeDashboard({ tasks, notes }: LifeDashboardProps) {
       <BentoCard
         title="Calendar"
         icon={<Calendar size={20} />}
+        variant="amber"
       >
         <p className="text-muted">Upcoming events</p>
       </BentoCard>
@@ -79,6 +80,7 @@ export function LifeDashboard({ tasks, notes }: LifeDashboardProps) {
       <BentoCard
         title="한국어"
         icon={<BookOpen size={20} />}
+        variant="blue"
       >
         <p className="text-muted">Daily Korean practice</p>
       </BentoCard>
@@ -88,6 +90,7 @@ export function LifeDashboard({ tasks, notes }: LifeDashboardProps) {
       <BentoCard
         title="Countdowns"
         icon={<CalendarClock size={20} />}
+        variant="pink"
       >
         <p className="text-muted">
           Something to look forward to
@@ -97,6 +100,7 @@ export function LifeDashboard({ tasks, notes }: LifeDashboardProps) {
       <BentoCard
         title="Favorite Playlists on Spotify"
         icon={<AudioLines size={20} />}
+        variant="green"
       >
         <p className="text-muted">
           Some of my current faves

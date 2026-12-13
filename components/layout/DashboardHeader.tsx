@@ -1,4 +1,5 @@
-import { LayoutGrid} from "lucide-react";
+import { LayoutGrid } from "lucide-react";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 export function DashboardHeader() {
     return (
@@ -9,8 +10,9 @@ export function DashboardHeader() {
                 </div>
                 <span className="font-semibold tracking-tight">Command Center</span>
             </div>
-                <span className="text-sm text-muted">Personal Workspace</span>
+            <span className="text-sm text-muted">Personal Workspace</span>
 
+            <ThemeToggle />
         </header>
     );
 }
