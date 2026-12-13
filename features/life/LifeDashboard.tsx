@@ -12,6 +12,9 @@ import { AddTaskForm } from "./AddTaskForm";
 import { TaskCompletionButton } from "./TaskCompletionButton";
 
 import { AddQuickNoteForm } from "./AddQuickNoteForm";
+import { DeleteQuickNoteButton } from "./DeleteQuickNoteButton";
+import { EditQuickNoteButton } from "./EditQuickNoteButton";
+
 
 type LifeDashboardProps = {
   tasks: Pick<Database["public"]["Tables"]["tasks"]["Row"], "id" | "title" | "completed">[] | null;
@@ -55,6 +58,8 @@ export function LifeDashboard({ tasks, notes }: LifeDashboardProps) {
             {notes.map((note) => (
               <li key={note.id} className="flex items-center gap-3">
                 <span className="whitespace-pre-wrap break-words min-w-0">{note.note}</span>
+                <DeleteQuickNoteButton quickNoteId={note.id} />
+                <EditQuickNoteButton quickNoteId={note.id} initialNote={note.note} />
               </li>
             ))}
           </ul>

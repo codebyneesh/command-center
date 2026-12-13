@@ -30,7 +30,8 @@ async function ProtectedDashboard() {
   }
 
 const { data: tasks, error: tasksError } = await supabase.from("tasks").select("id, title, completed");
-const { data: notes, error: notesError } = await supabase.from("quick_notes").select("id, note, created_at, updated_at");
+const { data: notes, error: notesError } = await supabase.from("quick_notes").select("id, note, created_at, updated_at").eq("category", "life").order("created_at", { ascending: false });
+
 
 if (tasksError) { console.error("Error fetching tasks:", tasksError.code); }
 if (notesError) { console.error("Error fetching notes:", notesError.code); }

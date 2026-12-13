@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useState, useTransition } from "react";
+import { useState, useTransition } from "react";
 import { deleteQuickNote } from "./quick-note-action";
 import { Trash2 } from "lucide-react";
 
@@ -12,7 +12,7 @@ type DeleteQuickNoteButtonProps = {
 export function DeleteQuickNoteButton({ quickNoteId }: DeleteQuickNoteButtonProps) {
     const [error, setError] = useState<string | null>(null);
     const [pending, startTransition] = useTransition();
-}
+
 
 function handleDelete() {
     startTransition(async () => {
