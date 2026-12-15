@@ -8,15 +8,19 @@ import {
 } from "./DashboardTabs";
 
 import { DashboardSidebar } from "./DashboardSidebar";
+import { HeroBanner } from "../ui/HeroBanner";
+
 
 interface DashboardShellProps {
   life: ReactNode;
   work: ReactNode;
+  signOutAction: () => Promise<void>;
 }
 
 export function DashboardShell({
   life,
   work,
+  signOutAction,
 }: DashboardShellProps) {
   const [activeTab, setActiveTab] =
     useState<DashboardTab>("life");
@@ -24,27 +28,27 @@ export function DashboardShell({
   return (
     <div className="min-h-screen bg-background p-4">
       <div className="flex min-h-[calc(100vh-2rem)] gap-5">
-        <DashboardSidebar />
+        <DashboardSidebar signOutAction={signOutAction} />
 
         <div className="min-w-0 flex-1">
-          <DashboardHeader />
+          <DashboardHeader signOutAction={signOutAction} />
 
-          <main className="py-8">
-            <div>
-              <h1 className="text-3xl font-semibold tracking-tight">
-                {activeTab === "life"
-                  ? "Your Life"
-                  : "Your Work"}
-              </h1>
-
-              <p className="mt-1 text-sm text-muted">
-                {activeTab === "life"
+          <main className="flex flex-col gap-5">
+            <div className="flex items-center justify-between">
+              <DashboardTabs
+              activeTab={activeTab}
+              onTabChange={setActiveTab}
+                />
+            </div>
+            <HeroBanner
+              title={activeTab ==="life" ? "Your Life" : "Your Work"}
+              subtitle={ 
+                activeTab === "life"
                   ? "Make time for what matters."
                   : "Focus on what moves you forward."}
-              </p>
-            </div>
-            {activeTab === "life" ? life : work}
-          </main>
+              />
+              {activeTab === "life" ? life : work}
+                      </main>
         </div>
       </div>
     </div>

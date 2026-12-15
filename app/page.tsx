@@ -29,31 +29,27 @@ async function ProtectedDashboard() {
     redirect("/login");
   }
 
-const { data: tasks, error: tasksError } = await supabase.from("tasks").select("id, title, completed");
-const { data: notes, error: notesError } = await supabase.from("quick_notes").select("id, note, created_at, updated_at").eq("category", "life").order("created_at", { ascending: false });
+  const { data: tasks, error: tasksError } = await supabase.from("tasks").select("id, title, completed");
+  const { data: notes, error: notesError } = await supabase.from("quick_notes").select("id, note, created_at, updated_at").eq("category", "life").order("created_at", { ascending: false });
 
 
-if (tasksError) { console.error("Error fetching tasks:", tasksError.code); }
-if (notesError) { console.error("Error fetching notes:", notesError.code); }
+  if (tasksError) { console.error("Error fetching tasks:", tasksError.code); }
+  if (notesError) { console.error("Error fetching notes:", notesError.code); }
 
   return (
-    <>
-      <form action={signOut} className="flex justify-end px-4 pt-4">
-        <button
-          type="submit"
-          className="rounded-lg border border-neutral-300 bg-white px-4 py-2 text-neutral-900 hover:bg-neutral-50"
-        >
-          Sign Out
-        </button>
-      </form>
-
-      <DashboardShell
-        life={<LifeDashboard tasks={tasksError ? null : (tasks ?? [])} notes={notesError ? null : (notes ?? [])} />}
-        work={<WorkDashboard />}
-      />
-    </>
+    <DashboardShell
+      life={
+        <LifeDashboard
+          tasks={tasksError ? null : (tasks ?? [])}
+          notes={notesError ? null : (notes ?? [])}
+        />
+      }
+      work={<WorkDashboard />}
+      signOutAction={signOut}
+    />
   );
 }
+
 export default function Home() {
   return (
     <Suspense fallback={null}>

@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { SignOutButton } from "../ui/SignOutButton";
 
 const navItems = [
     { label: "Dashboard", icon: LayoutGrid },
@@ -19,7 +20,14 @@ const navItems = [
     { label: "Settings", icon: Settings }
 ];
 
-export function DashboardSidebar() {
+interface DashboardSidebarProps {
+    signOutAction: () => Promise<void>;
+}
+
+export function DashboardSidebar({
+    signOutAction,
+}: DashboardSidebarProps) {
+
     return (
 
         <aside className="hidden lg:flex sticky top-4
@@ -60,15 +68,18 @@ export function DashboardSidebar() {
                 ))}
 
             </nav>
-            
-            
-                <div className="mt-auto border-t border-border pt-4">
-                    <p className="mb-3 text-xs text-muted">
-                        Appearance
-                    </p>
-                    <ThemeToggle />
+
+
+            <div className="mt-auto border-t border-border pt-4">
+                <p className="mb-3 text-xs text-muted">
+                    Appearance
+                </p>
+                <ThemeToggle />
+                <div className="mt-4 border-t border-border pt-2">
+                    <SignOutButton signOutAction={signOutAction}/>
                 </div>
-            
+            </div>
+
         </aside>
     )
 }
